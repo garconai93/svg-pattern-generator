@@ -6,336 +6,119 @@
 <title>SVG Pattern Generator</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#f4f4f8;--panel:#fff;--text:#1a1a2e;--border:#ddd;
-  --accent:#6c63ff;--accent2:#ff6584;--hover:#e8e8f0;
-}
-.dark{--bg:#0f0f1a;--panel:#1a1a2e;--text:#e8e8f0;--border:#2a2a4a;--hover:#2a2a4a}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.3s}
-.wrap{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
-.panel{padding:20px;background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;max-height:100vh}
-h1{font-size:1.4rem;margin-bottom:20px;color:var(--accent);display:flex;align-items:center;gap:10px}
-h2{font-size:.95rem;margin:18px 0 8px;color:var(--text);opacity:.8}
-label{font-size:.85rem;display:block;margin:8px 0 4px}
-select,input[type="range"]{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.85rem}
-input[type="color"]{width:48px;height:36px;border:none;border-radius:6px;cursor:pointer}
-.color-row{display:flex;align-items:center;gap:12px}
-.color-row span{font-size:.85rem;flex:1}
-button{width:100%;padding:10px;border-radius:8px;border:none;cursor:pointer;font-weight:600;transition:.2s;margin-top:6px}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{filter:brightness(1.1)}
-.btn-secondary{background:var(--hover);color:var(--text)}
-.btn-secondary:hover{filter:brightness(.9)}
-.output-box{background:var(--bg);border-radius:8px;padding:12px;font-size:.8rem;margin-top:8px;word-break:break-all;max-height:120px;overflow:auto;font-family:monospace;position:relative}
-.output-box code{display:block;white-space:pre-wrap}
-.copy-btn{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border:none;border-radius:4px;padding:4px 8px;font-size:.75rem;cursor:pointer}
-.preview{fadding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.preview-box{width:100%;height:calc(100vh - 80px);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,.12)}
-.preview-label{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:6px 16px;border-radius:20px;font-size:.8rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.toggle{padding:14px;background:var(--panel);border-radius:10px;border:1px solid var(--border);cursor:pointer;text-align:center;font-size:.9rem;transition:.2s}
-.toggle:hover{background:var(--hover)}
-.dark-toggle{position:fixed;top:14px;right:14px;z-index:100;background:var(--panel);border:1px solid var(--border);border-radius:50%;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.2s}
-.dark-toggle:hover{background:var(--hover)}
-.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.palette button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;margin:0;padding:0;transition:.15s}
-.palette button:hover{border-color:var(--text);transform:scale(1.1)}
+:root{--bg:#f4f4f8;--p:#fff;--t:#1a1a2e;--b:#ddd;--a:#6c63ff;--h:#e8e8f0}
+.dark{--bg:#0f0f1a;--p:#1a1a2e;--t:#e8e8f0;--b:#2a2a4a;--h:#2a2a4a}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;transition:.3s}
+.w{display:grid;grid-template-columns:280px 1fr}
+.l{padding:16px;background:var(--p);border-right:1px solid var(--b);overflow-y:auto;height:100vh}
+.r{padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:1.2rem;margin-bottom:16px;color:var(--a)}
+h2{font-size:.85rem;margin:12px 0 6px;opacity:.7}
+label{font-size:.8rem;display:block;margin:6px 0 3px}
+s,.i{width:100%;padding:7px 10px;border-radius:6px;border:1px solid var(--b);background:var(--bg);color:var(--t);font-size:.8rem}
+.i{appearance:none;-webkit-appearance:none;height:4px;border-radius:4px;background:var(--b)}
+.i::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--a);cursor:pointer}
+.c{display:flex;align-items:center;gap:8px;margin-top:12px}
+.c input[type="color"]{width:40px;height:32px;border:none;border-radius:6px;cursor:pointer;background:none}
+.c span{flex:1;font-size:.8rem}
+.t{position:fixed;top:12px;right:12px;z-index:100;background:var(--p);border:1px solid var(--b);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.t:hover{background:var(--h)}
+.p{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.p button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s;padding:0}
+.p button:hover{border-color:var(--t);transform:scale(1.1)}
+.btn{display:block;width:100%;padding:9px;border-radius:6px;border:none;cursor:pointer;font-size:.8rem;font-weight:600;transition:.2s;margin-top:6px}
+.b1{background:var(--a);color:#fff}
+.b1:hover{filter:brightness(1.1)}
+.b2{background:var(--h);color:var(--t)}
+.b2:hover{filter:brightness(.9)}
+.o{background:var(--bg);border-radius:6px;padding:10px;font-size:.75rem;margin-top:8px;word-break:break-all;max-height:100px;overflow:auto;font-family:monospace;position:relative}
+.o code{white-space:pre-wrap}
+.o button{position:absolute;top:6px;right:6px;background:var(--a);color:#fff;border:none;border-radius:4px;padding:3px 7px;font-size:.7rem;cursor:pointer}
+.pb{width:100%;height:calc(100vh - 60px);border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.pl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);color:#fff;padding:5px 14px;border-radius:16px;font-size:.75rem}
 </style>
 </head>
 <body>
-
-<button class="dark-toggle" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️':'🌙'" title="Toggle dark mode">🌙</button>
-
-<div class="wrap">
-  <div class="panel">
-    <h1>📐 SVG Pattern Generator</h1>
-
+<button class="t" onclick="document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️':'🌙'">🌙</button>
+<div class="w">
+  <div class="l">
+    <h1>📐 SVG Pattern Gen</h1>
     <label>Pattern Type</label>
-    <select id="patternType" onchange="updatePattern()">
-      <option value="dots">Dots</option>
-      <option value="stripes">Stripes</option>
-      <option value="chevron">Chevron</option>
-      <option value="grid">Grid</option>
-      <option value="zigzag">Zigzag</option>
-      <option value="crosses">Crosses</option>
-      <option value="triangles">Triangles</option>
-      <option value="hexagons">Hexagons</option>
-      <option value="diamonds">Diamonds</option>
-      <option value="waves">Waves</option>
-      <option value="zigzag2">Zigzag 2</option>
-      <option value="circles">Circles</option>
-      <option value="squares">Squares</option>
-      <option value="hearts">Hearts</option>
-      <option value="stars">Stars</option>
-      <option value="plus">Plus Signs</option>
-      <option value="xmarks">X Marks</option>
-      <option value="arrows">Arrows</option>
-      <option value="diagonal">Diagonal Lines</option>
-      <option value="dots2">Dots 2</option>
-      <option value="concentric">Concentric Circles</option>
-      <option value="dots3">Dots 3</option>
+    <select id="pt" onchange="u()">
+      <option value="0">Dots</option><option value="1">Stripes</option><option value="2">Chevron</option><option value="3">Grid</option>
+      <option value="4">Zigzag</option><option value="5">Crosses</option><option value="6">Triangles</option><option value="7">Hexagons</option>
+      <option value="8">Diamonds</option><option value="9">Waves</option><option value="10">Zigzag 2</option><option value="11">Circles</option>
+      <option value="12">Squares</option><option value="13">Hearts</option><option value="14">Stars</option><option value="15">Plus</option>
+      <option value="16">X Marks</option><option value="17">Arrows</option><option value="18">Diagonal</option><option value="19">Dots 2</option>
+      <option value="20">Concentric</option><option value="21">Dots 3</option>
     </select>
-
-    <div class="color-row" style="margin-top:14px">
-      <label style="margin:0">FG</label>
-      <input type="color" id="fgColor" value="#6c63ff" onchange="updatePattern()">
-      <label style="margin:0">BG</label>
-      <input type="color" id="bgColor" value="#ffffff" onchange="updatePattern()">
-      <button class="btn-secondary" style="width:auto;padding:6px 12px;margin:0" onclick="swapColors()">⇄</button>
+    <div class="c">
+      <input type="color" id="fc" value="#6c63ff" onchange="u()">
+      <span>Foreground</span>
+      <input type="color" id="bc" value="#ffffff" onchange="u()">
+      <span>BG</span>
+      <button class="btn b2" style="width:auto;padding:5px 10px;margin:0" onclick="let t=fc.value;fc.value=bc.value;bc.value=t;u()">⇄</button>
     </div>
-
-    <div class="palette" id="palette"></div>
-
-    <h2>Controls</h2>
-    <label>Scale: <span id="scaleVal">20</span>px</label>
-    <input type="range" id="scale" min="5" max="80" value="20" oninput="document.getElementById('scaleVal').textContent=this.value;updatePattern()">
-
-    <label>Rotation: <span id="rotVal">0</span>°</label>
-    <input type="range" id="rotation" min="0" max="360" value="0" oninput="document.getElementById('rotVal').textContent=this.value;updatePattern()">
-
-    <label>Opacity: <span id="opVal">100</span>%</label>
-    <input type="range" id="opacity" min="0" max="100" value="100" oninput="document.getElementById('opVal').textContent=this.value;updatePattern()">
-
-    <h2>Outputs</h2>
-    <button class="btn-primary" onclick="copySVG()">📋 Copy SVG Code</button>
-    <button class="btn-secondary" onclick="copyCSS()">🎨 Copy CSS</button>
-    <button class="btn-secondary" onclick="copyDataURI()">🔗 Copy Data URI</button>
-    <button class="btn-secondary" onclick="downloadSVG()">💾 Download SVG</button>
-
-    <div class="output-box" id="svgOutput"><code></code></div>
+    <div class="p" id="pal"></div>
+    <label>Scale: <b id="sv">20</b>px</label>
+    <input type="range" class="i" id="sc" min="5" max="80" value="20" oninput="sv.textContent=this.value;u()">
+    <label>Rotation: <b id="rv">0</b>°</label>
+    <input type="range" class="i" id="rt" min="0" max="360" value="0" oninput="rv.textContent=this.value;u()">
+    <label>Opacity: <b id="ov">100</b>%</label>
+    <input type="range" class="i" id="op" min="0" max="100" value="100" oninput="ov.textContent=this.value;u()">
+    <h2>Export</h2>
+    <button class="btn b1" onclick="navigator.clipboard.writeText(gS())">📋 Copy SVG</button>
+    <button class="btn b2" onclick="navigator.clipboard.writeText(gC())">🎨 Copy CSS</button>
+    <button class="btn b2" onclick="navigator.clipboard.writeText(gD())">🔗 Copy Data URI</button>
+    <button class="btn b2" onclick="dS()">💾 Download SVG</button>
+    <div class="o"><code id="out"></code><button onclick="navigator.clipboard.writeText(gS())">📋</button></div>
   </div>
-
-  <div class="preview">
-    <div class="preview-box" id="preview" style="background-color:#ffffff">
-      <span class="preview-label">📐 Tile Preview — scroll to see repeat</span>
+  <div class="r">
+    <div class="pb" id="pv" style="position:relative">
+      <span class="pl">📐 Tile Preview</span>
     </div>
   </div>
 </div>
-
 <script>
-const PALETTES = [
-  ['#6c63ff','#ff6584','#00c9a7','#ffd93d','#6f42c1'],
-  ['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff'],
-  ['#222f3e','#576574','#8395a7','#c8d6e5','#ffffff'],
-  ['#1dd1a1','#10ac84','#5f27cd','#ee5a5a','#f9ca24'],
-  ['#ff9ff3','#feca57','#48dbfb','#ff6b6b','#1dd1a1']
-];
-
-let currentPalette = 0;
-
-function buildPalette() {
-  const d = document.getElementById('palette');
-  d.innerHTML = '';
-  PALETTES.forEach((p, i) => {
-    p.forEach(c => {
-      const b = document.createElement('button');
-      b.style.background = c;
-      b.onclick = () => { document.getElementById('fgColor').value = c; updatePattern(); };
-      b.title = c;
-      d.appendChild(b);
-    });
-  });
+const PL=[['#6c63ff','#ff6584','#00c9a7','#ffd93d','#6f42c1'],['#ff6b6b','#feca57','#48dbfb','#ff9ff3','#54a0ff'],['#222f3e','#576574','#8395a7','#c8d6e5','#fff']],
+pc=document.getElementById('pal');
+PL.forEach(p=>p.forEach(c=>{let b=document.createElement('button');b.style.background=c;b.onclick=()=>{document.getElementById('fc').value=c;u()};pc.appendChild(b)}));
+function u(){let s=document.getElementById('sc').value,r=document.getElementById('rt').value,o=document.getElementById('op').value/100,t=document.getElementById('pt').value,f=document.getElementById('fc').value,b=document.getElementById('bc').value,svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><rect width="${s}" height="${s}" fill="${b}"/><defs><pattern id="p" width="${s}" height="${s}" patternUnits="userSpaceOnUse" patternTransform="rotate(${r})">`;let d='';
+switch(+t){
+ case 0:d=`<circle cx="${s/2}" cy="${s/2}" r="${s*.18}" fill="${f}" opacity="${o}"/>`;break;
+ case 1:for(let i=0;i<s;i+=s/5)d+=`<line x1="${i}" y1="0" x2="${i+s/10}" y2="${s}" stroke="${f}" stroke-width="${s/8}" opacity="${o}"/>`;break;
+ case 2:let h=s/4;d=`<path d="M0,0 L${s/2},${h} L0,${h*2} M${s/2},${h} L${s},0 M${s/2},${h} L${s},${h*2}" stroke="${f}" stroke-width="${s/10}" fill="none" opacity="${o}"/>`;break;
+ case 3:d=`<path d="M0,${s/2} H${s} M${s/2},0 V${s}" stroke="${f}" stroke-width="${s/14}" opacity="${o}"/>`;break;
+ case 4:d=`<path d="M0,${s/2} L${s/4},0 L${s/2},${s/2} L${s*3/4},0 L${s},${s/2}" stroke="${f}" stroke-width="${s/10}" fill="none" opacity="${o}"/>`;break;
+ case 5:d=`<path d="M${s/2},0 V${s} M0,${s/2} H${s}" stroke="${f}" stroke-width="${s/8}" opacity="${o}"/>`;break;
+ case 6:d=`<path d="M0,${s} L${s/2},0 L${s},${s} Z" fill="${f}" opacity="${o}"/>`;break;
+ case 7:var hr=s/3,cx=s/2,cy=s/2,pts=[];for(let i=0;i<6;i++){let a=Math.PI/3*i-Math.PI/6;pts.push((cx+hr*Math.cos(a)).toFixed(1)+','+(cy+hr*Math.sin(a)).toFixed(1));}d=`<polygon points="${pts.join(' ')}" stroke="${f}" stroke-width="${s/15}" fill="none" opacity="${o}"/>`;break;
+ case 8:d=`<polygon points="${s/2},0 ${s},${s/2} ${s/2},${s} 0,${s/2}" stroke="${f}" stroke-width="${s/12}" fill="none" opacity="${o}"/>`;break;
+ case 9:d=`<path d="M0,${s/4} Q${s/4},0 ${s/2},${s/4} Q${s*3/4},${s/2} ${s},${s/4}" stroke="${f}" stroke-width="${s/9}" fill="none" opacity="${o}"/>`;break;
+ case 10:d=`<path d="M0,${s/4} L${s/2},${s*3/4} L${s},${s/4} M0,${s*3/4} L${s/2},${s/4} L${s},${s*3/4}" stroke="${f}" stroke-width="${s/10}" fill="none" opacity="${o}"/>`;break;
+ case 11:d=`<circle cx="${s/2}" cy="${s/2}" r="${s*.35}" stroke="${f}" stroke-width="${s/10}" fill="none" opacity="${o}"/>`;break;
+ case 12:d=`<rect x="${s*.15}" y="${s*.15}" width="${s*.7}" height="${s*.7}" stroke="${f}" stroke-width="${s/10}" fill="none" opacity="${o}"/>`;break;
+ case 13:var hx=s/2,hy=s/2.2,hs=s/2.5;d=`<path d="M0,${hy-hs*0.3} Q0,${hy-hs} ${hs*0.5},${hy-hs} Q${hs},${hy-hs} ${hx},${hy-hs*0.3} Q${hx+hs*0.5},${hy-hs} ${hx+hs},${hy-hs*0.3} Q${s},${hy-hs*0.3} ${s},${hy} Q${s},${hy+hs*0.3} ${hx},${hy+hs*0.5} Q${hx-hs*0.5},${hy+hs*0.8} 0,${hy-hs*0.3}Z" fill="${f}" opacity="${o}"/>`;break;
+ case 14:var sx=s/2,sy=s/2,sr=s*0.35,sr2=s*0.15,sp=[];for(let i=0;i<10;i++){let a=Math.PI/5*i-Math.PI/2,r=i%2===0?sr:sr2;sp.push((sx+r*Math.cos(a)).toFixed(1)+','+(sy+r*Math.sin(a)).toFixed(1));}d=`<polygon points="${sp.join(' ')}" fill="${f}" opacity="${o}"/>`;break;
+ case 15:var ps=s/3;d=`<path d="M${s/2},${s/2-ps} L${s/2},${s/2+ps} M${s/2-ps},${s/2} L${s/2+ps},${s/2}" stroke="${f}" stroke-width="${s/7}" fill="none" opacity="${o}"/>`;break;
+ case 16:var xs=s*0.3,xc=s/2;d=`<path d="M${xc-xs},${s/2-xs} L${xc+xs},${s/2+xs} M${xc+xs},${s/2-xs} L${xc-xs},${s/2+xs}" stroke="${f}" stroke-width="${s/7}" fill="none" opacity="${o}"/>`;break;
+ case 17:var al=s*0.35;d=`<path d="M${s/2-al},${s/2-al*0.4} L${s/2+al*0.5},${s/2-al*0.4} L${s/2+al*0.5},${s/2-al} L${s/2+al},${s/2} L${s/2+al*0.5},${s/2+al} L${s/2+al*0.5},${s/2+al*0.4} L${s/2-al},${s/2+al*0.4} Z" fill="${f}" opacity="${o}"/>`;break;
+ case 18:for(let i=-s;i<=s*2;i+=s/4)d+=`<line x1="${i}" y1="0" x2="${i-s}" y2="${s}" stroke="${f}" stroke-width="${s/12}" opacity="${o}"/>`;break;
+ case 19:d=`<circle cx="${s/4}" cy="${s/4}" r="${s*0.22}" fill="${f}" opacity="${o}"/><circle cx="${s*3/4}" cy="${s*3/4}" r="${s*0.22}" fill="${f}" opacity="${o}"/>`;break;
+ case 20:for(let i=1;i<=3;i++)d+=`<circle cx="${s/2}" cy="${s/2}" r="${s*i/4}" stroke="${f}" stroke-width="${s/18}" fill="none" opacity="${o}"/>`;break;
+ case 21:d=`<circle cx="${s/3}" cy="${s/3}" r="${s*0.2}" fill="${f}" opacity="${o}"/><circle cx="${s*2/3}" cy="${s/3}" r="${s*0.2}" fill="${f}" opacity="${o}"/><circle cx="${s/2}" cy="${s*2/3}" r="${s*0.2}" fill="${f}" opacity="${o}"/>`;break;
 }
-buildPalette();
-
-function swapColors() {
-  const fg = document.getElementById('fgColor');
-  const bg = document.getElementById('bgColor');
-  const t = fg.value; fg.value = bg.value; bg.value = t;
-  updatePattern();
+let full=svg+d+'</pattern></defs><rect width="'+s+'" height="'+s+'" fill="url(#p)"/></svg>';
+document.getElementById('pv').style.backgroundImage=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(full.replace(/<\/?svg[^>]*>/g,''))}")`;
+document.getElementById('pv').style.backgroundSize=s+'px';
+document.getElementById('pv').style.backgroundColor=b;
+document.getElementById('out').textContent=full;
 }
-
-function getParams() {
-  const t = document.getElementById('patternType').value;
-  const fg = document.getElementById('fgColor').value;
-  const bg = document.getElementById('bgColor').value;
-  const sc = parseInt(document.getElementById('scale').value);
-  const rot = parseInt(document.getElementById('rotation').value);
-  const op = parseInt(document.getElementById('opacity').value) / 100;
-  return { t, fg, bg, sc, rot, op };
-}
-
-function svgEscape(s) { return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
-
-function buildDefs() {
-  const p = getParams();
-  const s = p.sc;
-  const r = p.rot;
-  const c = p.fg;
-  const op = p.op;
-
-  const rotations = {
-    dots:'', stripes:'', chevron:'', grid:'', zigzag:'', crosses:'', triangles:'', hexagons:'', diamonds:'', waves:'', zigzag2:'', circles:'', squares:'', hearts:'', stars:'', plus:'', xmarks:'', arrows:'', diagonal:'', dots2:'', concentric:'', dots3:''
-  };
-
-  let defs = `<pattern id="pat" width="${s}" height="${s}" patternUnits="userSpaceOnUse" patternTransform="rotate(${r})">`;
-
-  switch(p.t) {
-    case 'dots':
-      defs += `<circle cx="${s/2}" cy="${s/2}" r="${s*0.18}" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'dots2':
-      defs += `<circle cx="${s/4}" cy="${s/4}" r="${s*0.22}" fill="${c}" opacity="${op}"/><circle cx="${s*3/4}" cy="${s*3/4}" r="${s*0.22}" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'dots3':
-      defs += `<circle cx="${s/3}" cy="${s/3}" r="${s*0.2}" fill="${c}" opacity="${op}"/><circle cx="${s*2/3}" cy="${s/3}" r="${s*0.2}" fill="${c}" opacity="${op}"/><circle cx="${s/2}" cy="${s*2/3}" r="${s*0.2}" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'stripes':
-      for(let i=0;i<s;i+=s/5) defs += `<line x1="${i}" y1="0" x2="${i+s/10}" y2="${s}" stroke="${c}" stroke-width="${s/8}" opacity="${op}"/>`;
-      break;
-    case 'chevron':
-      const h = s/4;
-      defs += `<path d="M0,0 L${s/2},${h} L0,${h*2} M${s/2},${h} L${s},0 M${s/2},${h} L${s},${h*2}" stroke="${c}" stroke-width="${s/10}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'grid':
-      defs += `<path d="M0,${s/2} H${s} M${s/2},0 V${s}" stroke="${c}" stroke-width="${s/14}" opacity="${op}"/>`;
-      break;
-    case 'zigzag':
-      defs += `<path d="M0,${s/2} L${s/4},0 L${s/2},${s/2} L${s*3/4},0 L${s},${s/2}" stroke="${c}" stroke-width="${s/10}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'zigzag2':
-      defs += `<path d="M0,${s/4} L${s/2},${s*3/4} L${s},${s/4} M0,${s*3/4} L${s/2},${s/4} L${s},${s*3/4}" stroke="${c}" stroke-width="${s/10}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'crosses':
-      defs += `<path d="M${s/2},0 V${s} M0,${s/2} H${s}" stroke="${c}" stroke-width="${s/8}" opacity="${op}"/>`;
-      break;
-    case 'triangles':
-      defs += `<path d="M0,${s} L${s/2},0 L${s},${s} Z" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'hexagons':
-      const hr = s/3;
-      const cx = s/2, cy = s/2;
-      let pts = [];
-      for(let i=0;i<6;i++) {
-        const a = Math.PI/3*i - Math.PI/6;
-        pts.push((cx+hr*Math.cos(a)).toFixed(2)+','+(cy+hr*Math.sin(a)).toFixed(2));
-      }
-      defs += `<polygon points="${pts.join(' ')}" stroke="${c}" stroke-width="${s/15}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'diamonds':
-      defs += `<polygon points="${s/2},0 ${s},${s/2} ${s/2},${s} 0,${s/2}" stroke="${c}" stroke-width="${s/12}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'waves':
-      defs += `<path d="M0,${s/4} Q${s/4},0 ${s/2},${s/4} Q${s*3/4},${s/2} ${s},${s/4}" stroke="${c}" stroke-width="${s/9}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'circles':
-      defs += `<circle cx="${s/2}" cy="${s/2}" r="${s*0.35}" stroke="${c}" stroke-width="${s/10}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'concentric':
-      for(let i=1;i<=3;i++) defs += `<circle cx="${s/2}" cy="${s/2}" r="${s*i/4}" stroke="${c}" stroke-width="${s/18}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'squares':
-      defs += `<rect x="${s*0.15}" y="${s*0.15}" width="${s*0.7}" height="${s*0.7}" stroke="${c}" stroke-width="${s/10}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'hearts':
-      const hx = s/2, hy = s/2.2, hs = s/2.5;
-      defs += `<path d="M0,${hy-hs*0.3} Q0,${hy-hs} ${hs*0.5},${hy-hs} Q${hs},${hy-hs} ${hx},${hy-hs*0.3} Q${hx+hs*0.5},${hy-hs} ${hx+hs},${hy-hs*0.3} Q${s},${hy-hs*0.3} ${s},${hy} Q${s},${hy+hs*0.3} ${hx},${hy+hs*0.5} Q${hx-hs*0.5},${hy+hs*0.8} 0,${hy-hs*0.3}Z" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'stars':
-      const sx = s/2, sy = s/2, sr = s*0.35, sr2 = s*0.15;
-      let sp = [];
-      for(let i=0;i<10;i++) {
-        const a = Math.PI/5*i - Math.PI/2;
-        const r = i%2===0 ? sr : sr2;
-        sp.push((sx+r*Math.cos(a)).toFixed(2)+','+(sy+r*Math.sin(a)).toFixed(2));
-      }
-      defs += `<polygon points="${sp.join(' ')}" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'plus':
-      const ps = s/3;
-      defs += `<path d="M${s/2},${s/2-ps} L${s/2},${s/2+ps} M${s/2-ps},${s/2} L${s/2+ps},${s/2}" stroke="${c}" stroke-width="${s/7}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'xmarks':
-      const xs = s*0.3;
-      const xc = s/2;
-      defs += `<path d="M${xc-xs},${s/2-xs} L${xc+xs},${s/2+xs} M${xc+xs},${s/2-xs} L${xc-xs},${s/2+xs}" stroke="${c}" stroke-width="${s/7}" fill="none" opacity="${op}"/>`;
-      break;
-    case 'arrows':
-      const al = s*0.35;
-      defs += `<path d="M${s/2-al},${s/2-al*0.4} L${s/2+al*0.5},${s/2-al*0.4} L${s/2+al*0.5},${s/2-al} L${s/2+al},${s/2} L${s/2+al*0.5},${s/2+al} L${s/2+al*0.5},${s/2+al*0.4} L${s/2-al},${s/2+al*0.4} Z" fill="${c}" opacity="${op}"/>`;
-      break;
-    case 'diagonal':
-      for(let i=-s;i<=s*2;i+=s/4) {
-        defs += `<line x1="${i}" y1="0" x2="${i-s}" y2="${s}" stroke="${c}" stroke-width="${s/12}" opacity="${op}"/>`;
-      }
-      break;
-  }
-
-  defs += '</pattern>';
-  return defs;
-}
-
-function generateSVG() {
-  const p = getParams();
-  const bg = p.bg;
-  const s = p.sc;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
-  <rect width="${s}" height="${s}" fill="${svgEscape(bg)}"/>
-  <defs>${buildDefs().replace(/<\/?pattern[^>]*>/g,'')}</defs>
-  <rect width="${s}" height="${s}" fill="url(#pat)"/>
-</svg>`;
-}
-
-function generateFullSVG() {
-  const p = getParams();
-  const bg = p.bg;
-  const s = p.sc;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
-  <rect width="${s}" height="${s}" fill="${svgEscape(bg)}"/>
-  ${buildDefs()}
-  <rect width="${s}" height="${s}" fill="url(#pat)"/>
-</svg>`;
-}
-
-function updatePattern() {
-  const svg = generateSVG();
-  const bg = document.getElementById('bgColor').value;
-  const preview = document.getElementById('preview');
-  preview.style.backgroundColor = bg;
-  preview.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace(/<\/?svg[^>]*>/g,''))}")`;
-  preview.style.backgroundSize = getParams().sc + 'px';
-
-  const full = generateFullSVG();
-  document.querySelector('#svgOutput code').textContent = full;
-}
-
-function copyToClipboard(text, label) {
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = event.target;
-    const orig = btn.textContent;
-    btn.textContent = '✅ Copied!';
-    setTimeout(() => btn.textContent = orig, 1500);
-  });
-}
-
-function copySVG() {
-  copyToClipboard(generateFullSVG(), 'SVG');
-}
-
-function copyCSS() {
-  const p = getParams();
-  const svg = generateSVG().replace(/<\/?svg[^>]*>/g,'');
-  const css = `background-color: ${p.bg};\nbackground-image: url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}");\nbackground-size: ${p.sc}px;\nbackground-repeat: repeat;`;
-  copyToClipboard(css, 'CSS');
-}
-
-function copyDataURI() {
-  const svg = generateFullSVG();
-  const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  copyToClipboard(uri, 'Data URI');
-}
-
-function downloadSVG() {
-  const blob = new Blob([generateFullSVG()], {type:'image/svg+xml'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'pattern.svg';
-  a.click();
-}
-
-updatePattern();
+function gS(){return document.getElementById('out').textContent}
+function gC(){let s=document.getElementById('sc').value,b=document.getElementById('bc').value,svg=gS().replace(/<\/?svg[^>]*>/g,'');return`background-color:${b};background-image:url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}");background-size:${s}px;background-repeat:repeat;`}
+function gD(){return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(gS())}
+function dS(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gS()],{type:'image/svg+xml'}));a.download='pattern.svg';a.click();}
+u();
 </script>
 </body>
 </html>
